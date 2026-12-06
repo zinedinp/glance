@@ -1,0 +1,9 @@
+{
+  "blocks": ["*"],
+  "entities": ["*"],
+  "enabled_if": "show_mod_name",
+  "order": 1000,
+  "lines": [
+    [{ "text": { "text": "", "color": "blue", "italic": true, "extra": [{ "value": "target.mod" }] } }]
+  ]
+}

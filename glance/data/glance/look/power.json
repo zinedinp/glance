@@ -1,0 +1,9 @@
+{
+  "blocks": ["*"],
+  "if": "block.power",
+  "enabled_if": "show_power",
+  "order": 120,
+  "lines": [
+    [{ "text": { "translate": "look.glance.power", "color": "red", "with": [{ "value": "block.power" }] } }]
+  ]
+}

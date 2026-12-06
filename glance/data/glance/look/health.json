@@ -1,0 +1,9 @@
+{
+  "entities": ["*"],
+  "if": "entity.max_health",
+  "enabled_if": "show_health",
+  "order": 100,
+  "lines": [
+    [{ "hearts": { "value": "entity.health" }, "max": { "value": "entity.max_health" } }]
+  ]
+}

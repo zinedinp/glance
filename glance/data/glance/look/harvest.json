@@ -1,0 +1,13 @@
+{
+  "blocks": ["*"],
+  "if": "harvest.tool",
+  "enabled_if": "show_harvest",
+  "order": 100,
+  "lines": [
+    [
+      { "item": { "value": "harvest.tool" } },
+      { "text": { "translate": "look.glance.harvest.ok", "color": "green" }, "if": "harvest.ok" },
+      { "text": { "translate": "look.glance.harvest.no", "color": "red" }, "if": "!harvest.ok" }
+    ]
+  ]
+}

@@ -1,0 +1,20 @@
+[package]
+name = "glance"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+publish = false
+description = "Pack the Glance zip-mod for Melon and Pumpkin."
+
+[[bin]]
+name = "pack"
+path = "src/main.rs"
+
+[workspace]
+exclude = ["glance/wasm/server/look"]
+
+[dependencies]
+pumpkin-mod = { git = "https://github.com/zinedinp/pumpkin-mod", branch = "main" }
+
+[dev-dependencies]
+serde_json = "1.0.154"

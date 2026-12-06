@@ -1,0 +1,26 @@
+[mod]
+id = "glance"
+version = "0.1.0"
+name = "Glance"
+description = "Shows what you look at: its name and mod, the tool it needs, growth and health, and what only the server knows, like the items in a chest."
+authors = ["Zinedin Polic"]
+icon = "icon.png"
+side = "both"
+api = 1
+source = "https://github.com/zinedinp/glance"
+# Asks other servers too, once they registered `melon:look`.
+permissions = ["server.remote"]
+
+[provides]
+assets = true
+datapack = true
+config = true
+
+# Answers Melon's look requests with what only the server knows.
+[provides.wasm]
+server = ["look"]
+
+[origin]
+ai = "generated"
+kind = "cleanroom"
+original = "https://github.com/Snownee/Jade"

@@ -1,0 +1,11 @@
+{
+  "blocks": ["*"],
+  "entities": ["*"],
+  "order": 0,
+  "lines": [
+    [
+      { "item": { "value": "target.item" } },
+      { "text": { "value": "target.name" } }
+    ]
+  ]
+}

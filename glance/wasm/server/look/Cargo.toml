@@ -1,0 +1,33 @@
+[package]
+name = "look"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+publish = false
+description = "Glance's server module: answers Melon's look requests with block entity contents."
+
+[lib]
+crate-type = ["cdylib"]
+
+# Its own workspace, apart from the packer's.
+[workspace]
+
+[dependencies]
+serde_json = "1.0.154"
+
+# Only the WASM build talks to the host; the line logic tests on the host target.
+[target.'cfg(target_family = "wasm")'.dependencies]
+pumpkin-plugin-api-v0_2 = { git = "https://github.com/zinedinp/Pumpkin", branch = "mod-zip" }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+
+[profile.release]
+panic = "abort"
+lto = true
+codegen-units = 1
+opt-level = "s"

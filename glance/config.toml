@@ -1,0 +1,101 @@
+[[category]]
+id = "general"
+name = "config.glance.general"
+
+[[category.option]]
+id = "enabled"
+name = "config.glance.enabled"
+description = "config.glance.enabled.description"
+type = "bool"
+default = true
+control = "on_off"
+side = "client"
+
+[[category.group]]
+id = "panel"
+name = "config.glance.panel"
+
+[[category.group.option]]
+id = "position"
+name = "config.glance.position"
+type = "choice"
+values = ["top_left", "top", "top_right"]
+default = "top"
+side = "client"
+enabled_if = "enabled"
+
+[[category.group.option]]
+id = "scale"
+name = "config.glance.scale"
+type = "float"
+min = 0.5
+max = 2.0
+default = 1.0
+step = 0.1
+side = "client"
+enabled_if = "enabled"
+
+[[category.group]]
+id = "lines"
+name = "config.glance.lines"
+
+[[category.group.option]]
+id = "show_mod_name"
+name = "config.glance.show_mod_name"
+type = "bool"
+default = true
+side = "client"
+enabled_if = "enabled"
+
+[[category.group.option]]
+id = "show_harvest"
+name = "config.glance.show_harvest"
+description = "config.glance.show_harvest.description"
+type = "bool"
+default = true
+side = "client"
+enabled_if = "enabled"
+
+[[category.group.option]]
+id = "show_growth"
+name = "config.glance.show_growth"
+type = "bool"
+default = true
+side = "client"
+enabled_if = "enabled"
+
+[[category.group.option]]
+id = "show_power"
+name = "config.glance.show_power"
+type = "bool"
+default = true
+side = "client"
+enabled_if = "enabled"
+
+[[category.group.option]]
+id = "show_health"
+name = "config.glance.show_health"
+type = "bool"
+default = true
+side = "client"
+enabled_if = "enabled"
+
+[[category]]
+id = "server"
+name = "config.glance.server"
+
+[[category.option]]
+id = "server_info"
+name = "config.glance.server_info"
+description = "config.glance.server_info.description"
+type = "bool"
+default = true
+side = "client"
+
+[[category.option]]
+id = "server_contents"
+name = "config.glance.server_contents"
+description = "config.glance.server_contents.description"
+type = "bool"
+default = true
+side = "server"

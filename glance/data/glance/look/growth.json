@@ -1,0 +1,14 @@
+{
+  "blocks": ["*"],
+  "if": "block.age.max",
+  "enabled_if": "show_growth",
+  "order": 110,
+  "lines": [
+    [
+      {
+        "progress": { "value": "block.age", "of": "block.age.max" },
+        "text": { "translate": "look.glance.growth", "with": [{ "value": "block.age", "of": "block.age.max", "format": "percent" }] }
+      }
+    ]
+  ]
+}

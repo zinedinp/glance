@@ -1,0 +1,13 @@
+{
+  "anchor": "top",
+  "x": 0,
+  "y": 4,
+  "scale": 1.0,
+  "server": true,
+  "options": {
+    "visible": "enabled",
+    "anchor": "position",
+    "scale": "scale",
+    "server": "server_info"
+  }
+}
