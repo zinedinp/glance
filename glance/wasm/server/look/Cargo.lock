@@ -160,17 +160,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "macro-string"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6e7b3a5bbb2f63aaa223a671ea1bd0e7bc16bd30ce387324cf63995deaddbbd2"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 3.0.10",
-]
-
-[[package]]
 name = "memchr"
 version = "2.8.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -222,10 +211,10 @@ dependencies = [
 [[package]]
 name = "pumpkin-mod-server"
 version = "0.2.0"
-source = "git+https://github.com/zinedinp/pumpkin-mod?branch=main#b299dc5cee25e2c7d628437377bc2fdc8c6665d4"
+source = "git+https://github.com/zinedinp/pumpkin-mod?branch=main#323bbc154a8311b78226ef5c0b8a368600c900cb"
 dependencies = [
  "pumpkin-plugin-api-v0_2",
- "wit-bindgen",
+ "wit-bindgen 0.64.0",
 ]
 
 [[package]]
@@ -237,7 +226,7 @@ dependencies = [
  "serde_json",
  "tracing",
  "tracing-serde-structured",
- "wit-bindgen",
+ "wit-bindgen 0.63.0",
 ]
 
 [[package]]
@@ -459,8 +448,16 @@ version = "0.63.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b85a987ab61d365382d25c7d47e26edd48941b3bf6e3fbf76eff918bc71dab06"
 dependencies = [
- "bitflags",
  "wit-bindgen-rust-macro",
+]
+
+[[package]]
+name = "wit-bindgen"
+version = "0.64.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d21697886cf446ab875ae73f86177a988995a70b3b64f630564bcfb5a332f8e1"
+dependencies = [
+ "bitflags",
 ]
 
 [[package]]
@@ -497,7 +494,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "16a008a0d6b4840677326beb4edbeb210a2f1b7d0183fb7cc33f466b90fd7fb6"
 dependencies = [
  "anyhow",
- "macro-string",
  "prettyplease",
  "proc-macro2",
  "quote",
