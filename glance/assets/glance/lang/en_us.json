@@ -16,7 +16,7 @@
   "config.glance.server_info": "Ask the server",
   "config.glance.server_info.description": "Shows what only the server knows, like the items in a chest. Only on servers that run Glance.",
   "config.glance.server_contents": "Share contents",
-  "config.glance.server_contents.description": "Players see what is inside containers, furnaces and other blocks they look at, up to 8 blocks away.",
+  "config.glance.server_contents.description": "Players see what is inside containers, furnaces and other blocks they look at, within reach.",
   "look.glance.harvest.ok": "Drops",
   "look.glance.harvest.no": "No drops",
   "look.glance.growth": "Growth: %s",

@@ -1,9 +1,11 @@
 //! Mob spawner: which entity it spawns.
 
-use crate::elements::{Line, description_key, text, translate, translate_with};
+use crate::elements::{Element, Line, description_key, translate, translate_with};
 use crate::nbt::Compound;
 
-/// The entity from `SpawnData.entity.id`; none for an empty spawner.
+/// The entity from the saved `SpawnData.entity.id`; none for an empty
+/// spawner. The plugin API has no typed access to the spawn data.
+#[must_use]
 pub fn lines(nbt: &Compound) -> Vec<Line> {
     let Some(id) = nbt
         .compound("SpawnData")
@@ -12,7 +14,7 @@ pub fn lines(nbt: &Compound) -> Vec<Line> {
     else {
         return Vec::new();
     };
-    vec![vec![text(translate_with(
+    vec![vec![Element::Text(translate_with(
         "look.glance.spawner",
         vec![translate(&description_key("entity", id))],
     ))]]
@@ -23,7 +25,7 @@ mod tests {
     use serde_json::json;
 
     use super::lines;
-    use crate::elements::Line;
+    use crate::elements::{Element, Line};
     use crate::nbt::{Compound, Tag};
 
     /// No lines at all.
@@ -35,11 +37,11 @@ mod tests {
         let data = Compound(vec![("entity".into(), Tag::Compound(entity))]);
         let nbt = Compound(vec![("SpawnData".into(), Tag::Compound(data))]);
         assert_eq!(
-            json!(lines(&nbt)),
-            json!([[{ "text": {
+            lines(&nbt),
+            vec![vec![Element::Text(json!({
                 "translate": "look.glance.spawner",
                 "with": [{ "translate": "entity.minecraft.zombie" }]
-            } }]])
+            }))]]
         );
         assert_eq!(lines(&Compound::default()), NO_LINES);
     }

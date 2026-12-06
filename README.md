@@ -18,12 +18,12 @@ glance/
   assets/glance/lang/            English and German texts
   data/glance/look_panel.json    where the panel sits; which options steer it
   data/glance/look/*.json        the lines: header, mod name, harvest, growth, power, health
-  wasm/server/look/              server module: answers `melon:look` with containers,
-                                 furnaces, brewing stands, hives, spawners, jukeboxes
+  wasm/server/look/              server module: look lines for containers, furnaces,
+                                 brewing stands, hives, spawners, jukeboxes
 src/main.rs                      the packer
 ```
 
-Everything the client can know is a data rule; nothing on the client runs code. Only server-side facts come from the WASM module.
+Everything the client can know is a data rule; nothing on the client runs code. Only server-side facts come from the WASM module: it exports `mod-server:look/provider` (with `pumpkin-mod-server`), and the server asks it while it handles the `melon:look` channel, the handshake and the reach check itself.
 
 ## Building
 
@@ -44,7 +44,7 @@ This builds the server module and writes `dist/glance.zip`. Drop it into the `mo
 | Position, Size | Top left, top or top right; 0.5 to 2. |
 | Mod name, Harvest tool, Growth, Redstone power, Health | Each line on or off. |
 | Ask the server | Asks servers that run Glance for their lines. |
-| Share contents (server) | Lets players see inside blocks they look at, up to 8 blocks away. |
+| Share contents (server) | Lets players see inside blocks they look at, within their reach plus 2 blocks. |
 
 ## On vanilla servers
 

@@ -155,8 +155,19 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 name = "look"
 version = "0.1.0"
 dependencies = [
- "pumpkin-plugin-api-v0_2",
+ "pumpkin-mod-server",
  "serde_json",
+]
+
+[[package]]
+name = "macro-string"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6e7b3a5bbb2f63aaa223a671ea1bd0e7bc16bd30ce387324cf63995deaddbbd2"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -209,9 +220,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "pumpkin-mod-server"
+version = "0.2.0"
+dependencies = [
+ "pumpkin-plugin-api-v0_2",
+ "wit-bindgen",
+]
+
+[[package]]
 name = "pumpkin-plugin-api-v0_2"
 version = "0.2.2+26.3-26.63"
-source = "git+https://github.com/zinedinp/Pumpkin?branch=mod-zip#2fc25fd667c3abdbef7e37f37c3ff0ef78421572"
 dependencies = [
  "postcard",
  "serde_json",
@@ -439,6 +457,7 @@ version = "0.63.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b85a987ab61d365382d25c7d47e26edd48941b3bf6e3fbf76eff918bc71dab06"
 dependencies = [
+ "bitflags",
  "wit-bindgen-rust-macro",
 ]
 
@@ -476,6 +495,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "16a008a0d6b4840677326beb4edbeb210a2f1b7d0183fb7cc33f466b90fd7fb6"
 dependencies = [
  "anyhow",
+ "macro-string",
  "prettyplease",
  "proc-macro2",
  "quote",

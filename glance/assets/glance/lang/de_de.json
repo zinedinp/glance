@@ -16,7 +16,7 @@
   "config.glance.server_info": "Server fragen",
   "config.glance.server_info.description": "Zeigt, was nur der Server weiß, etwa den Inhalt einer Truhe. Nur auf Servern mit Glance.",
   "config.glance.server_contents": "Inhalte teilen",
-  "config.glance.server_contents.description": "Spieler sehen, was in Behältern, Öfen und anderen Blöcken ist, die sie ansehen, bis 8 Blöcke weit.",
+  "config.glance.server_contents.description": "Spieler sehen, was in Behältern, Öfen und anderen Blöcken ist, die sie ansehen, in Reichweite.",
   "look.glance.harvest.ok": "Drops",
   "look.glance.harvest.no": "Keine Drops",
   "look.glance.growth": "Wachstum: %s",

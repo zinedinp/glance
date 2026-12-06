@@ -16,7 +16,7 @@ assets = true
 datapack = true
 config = true
 
-# Answers Melon's look requests with what only the server knows.
+# Adds look panel lines with what only the server knows (`mod-server:look`).
 [provides.wasm]
 server = ["look"]
 

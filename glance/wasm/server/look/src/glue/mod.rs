@@ -1,18 +1,22 @@
-//! The plugin's hooks into the host: registration on join and answers to look requests.
+//! The module's hooks into the host: the plugin it loads as and the look provider.
 
-mod join;
+mod block;
+mod convert;
 mod look;
 
-use pumpkin_plugin_api_v0_2::{
-    Context, EventPriority, Plugin, PluginMetadata, Result,
-    events::{PlayerCustomPayloadEvent, PlayerJoinEvent},
-    register_plugin,
-};
+use std::cell::OnceCell;
+
+use pumpkin_mod_server::{Context, Plugin, PluginMetadata, Result, Server, register_plugin};
+
+thread_local! {
+    /// The server, from `on_load`; the look provider finds players through it.
+    static SERVER: OnceCell<Server> = const { OnceCell::new() };
+}
 
 /// The module, as the host loads it.
-struct Look;
+struct Glance;
 
-impl Plugin for Look {
+impl Plugin for Glance {
     fn new() -> Self {
         Self
     }
@@ -29,19 +33,12 @@ impl Plugin for Look {
     }
 
     fn on_load(&self, context: Context) -> impl Future<Output = Result<()>> {
-        // Neither handler edits its event, so both register as notifications.
-        context.register_event_handler::<PlayerJoinEvent, _>(
-            join::Register,
-            EventPriority::Normal,
-            false,
-        );
-        context.register_event_handler::<PlayerCustomPayloadEvent, _>(
-            look::Answer,
-            EventPriority::Normal,
-            false,
-        );
+        SERVER.with(|server| {
+            server.get_or_init(|| context.get_server());
+        });
         std::future::ready(Ok(()))
     }
 }
 
-register_plugin!(Look);
+register_plugin!(Glance);
+pumpkin_mod_server::register_look!(look::Look);

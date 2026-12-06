@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.100.1"
 publish = false
-description = "Glance's server module: answers Melon's look requests with block entity contents."
+description = "Glance's server module: look panel lines with block entity contents."
 
 [lib]
 crate-type = ["cdylib"]
@@ -17,7 +17,7 @@ serde_json = "1.0.154"
 
 # Only the WASM build talks to the host; the line logic tests on the host target.
 [target.'cfg(target_family = "wasm")'.dependencies]
-pumpkin-plugin-api-v0_2 = { git = "https://github.com/zinedinp/Pumpkin", branch = "mod-zip" }
+pumpkin-mod-server = { git = "https://github.com/zinedinp/pumpkin-mod", branch = "main", features = ["look"] }
 
 [lints.clippy]
 all = { level = "warn", priority = -1 }
@@ -31,3 +31,10 @@ panic = "abort"
 lto = true
 codegen-units = 1
 opt-level = "s"
+
+# TEMP: local pumpkin-mod and Pumpkin until both are pushed.
+[patch."https://github.com/zinedinp/pumpkin-mod"]
+pumpkin-mod-server = { path = "../../../../../pumpkin-mod/guest/server" }
+
+[patch."https://github.com/zinedinp/Pumpkin"]
+pumpkin-plugin-api-v0_2 = { path = "../../../../../Pumpkin-mod-zip/crates/pumpkin-plugin-api-v0_2" }

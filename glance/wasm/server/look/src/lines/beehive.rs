@@ -2,13 +2,12 @@
 
 use serde_json::json;
 
-use crate::elements::{Line, text, translate_with};
-use crate::nbt::Compound;
+use crate::elements::{Element, Line, translate_with};
 
-/// The bee count, from the length of `bees`.
-pub fn lines(nbt: &Compound) -> Vec<Line> {
-    let bees = nbt.list("bees").map_or(0, <[_]>::len);
-    vec![vec![text(translate_with(
+/// The bee count.
+#[must_use]
+pub fn lines(bees: u32) -> Vec<Line> {
+    vec![vec![Element::Text(translate_with(
         "look.glance.bees",
         vec![json!(bees)],
     ))]]
@@ -19,19 +18,15 @@ mod tests {
     use serde_json::json;
 
     use super::lines;
-    use crate::nbt::{Compound, Tag};
+    use crate::elements::Element;
 
     #[test]
     fn counts_bees() {
-        let bee = Tag::Compound(Compound::default());
-        let nbt = Compound(vec![("bees".into(), Tag::List(vec![bee.clone(), bee]))]);
         assert_eq!(
-            json!(lines(&nbt)),
-            json!([[{ "text": { "translate": "look.glance.bees", "with": [2] } }]])
-        );
-        assert_eq!(
-            lines(&Compound::default())[0][0]["text"]["with"],
-            json!([0])
+            lines(2),
+            vec![vec![Element::Text(
+                json!({ "translate": "look.glance.bees", "with": [2] })
+            )]]
         );
     }
 }

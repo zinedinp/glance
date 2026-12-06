@@ -2,73 +2,83 @@
 
 use super::grid;
 use crate::elements::{Line, progress, translate};
-use crate::items::by_slot;
-use crate::nbt::Compound;
+use crate::items::Stack;
+
+/// A furnace's timers, in ticks, and its slots in order.
+#[derive(Debug, Default)]
+pub struct Furnace {
+    pub cooking_spent: u16,
+    pub cooking_total: u16,
+    pub lit_remaining: u16,
+    pub lit_total: u16,
+    /// Input, fuel and output.
+    pub slots: Vec<Stack>,
+}
 
 /// The smelting bar, the fuel bar and the input, fuel and output slots.
-pub fn lines(nbt: &Compound) -> Vec<Line> {
-    let value = |key| nbt.int(key).unwrap_or(0);
+#[must_use]
+pub fn lines(furnace: &Furnace) -> Vec<Line> {
     let mut lines = vec![
         vec![progress(
-            value("cooking_time_spent"),
-            value("cooking_total_time"),
+            furnace.cooking_spent.into(),
+            furnace.cooking_total.into(),
             translate("look.glance.smelting"),
         )],
         vec![progress(
-            value("lit_time_remaining"),
-            value("lit_total_time"),
+            furnace.lit_remaining.into(),
+            furnace.lit_total.into(),
             translate("look.glance.fuel"),
         )],
     ];
-    lines.extend(grid(&by_slot(nbt.list("Items").unwrap_or_default())));
+    lines.extend(grid(&furnace.slots));
     lines
 }
 
 #[cfg(test)]
 mod tests {
-    use serde_json::json;
-
-    use super::lines;
-    use crate::items::tests::item;
-    use crate::nbt::{Compound, Tag};
+    use super::{Furnace, lines};
+    use crate::elements::{Element, translate};
+    use crate::items::tests::of;
 
     #[test]
     fn shows_bars_and_slots_in_order() {
-        let nbt = Compound(vec![
-            ("id".into(), Tag::String("minecraft:smoker".into())),
-            ("cooking_total_time".into(), Tag::Short(200)),
-            ("cooking_time_spent".into(), Tag::Short(50)),
-            ("lit_total_time".into(), Tag::Short(1600)),
-            ("lit_time_remaining".into(), Tag::Short(400)),
-            (
-                "Items".into(),
-                Tag::List(vec![
-                    item("minecraft:cooked_beef", 3, 2),
-                    item("minecraft:beef", 5, 0),
-                    item("minecraft:coal", 7, 1),
-                ]),
-            ),
-        ]);
-        let expected = json!([
-            [{ "progress": 0.25, "text": { "translate": "look.glance.smelting" } }],
-            [{ "progress": 0.25, "text": { "translate": "look.glance.fuel" } }],
-            [{
-                "items": [
-                    { "item": "minecraft:beef", "count": 5 },
-                    { "item": "minecraft:coal", "count": 7 },
-                    { "item": "minecraft:cooked_beef", "count": 3 }
-                ],
-                "columns": 9
-            }]
-        ]);
-        assert_eq!(json!(lines(&nbt)), expected);
+        let furnace = Furnace {
+            cooking_spent: 50,
+            cooking_total: 200,
+            lit_remaining: 400,
+            lit_total: 1600,
+            slots: vec![
+                of("minecraft:beef", 5),
+                of("minecraft:coal", 7),
+                of("minecraft:cooked_beef", 3),
+            ],
+        };
+        assert_eq!(
+            lines(&furnace),
+            vec![
+                vec![Element::Progress {
+                    share: 0.25,
+                    text: translate("look.glance.smelting")
+                }],
+                vec![Element::Progress {
+                    share: 0.25,
+                    text: translate("look.glance.fuel")
+                }],
+                vec![Element::Items(vec![
+                    of("minecraft:beef", 5),
+                    of("minecraft:coal", 7),
+                    of("minecraft:cooked_beef", 3),
+                ])],
+            ]
+        );
     }
 
     #[test]
     fn idle_furnace_shows_empty_bars_only() {
-        let lines = lines(&Compound::default());
+        let lines = lines(&Furnace::default());
         assert_eq!(lines.len(), 2);
-        assert_eq!(lines[0][0]["progress"], json!(0.0));
-        assert_eq!(lines[1][0]["progress"], json!(0.0));
+        for line in &lines {
+            assert!(matches!(line[0], Element::Progress { share, .. } if share == 0.0));
+        }
     }
 }

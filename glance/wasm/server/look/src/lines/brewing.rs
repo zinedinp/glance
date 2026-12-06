@@ -2,69 +2,51 @@
 
 use super::grid;
 use crate::elements::{Line, progress, translate};
-use crate::items::by_slot;
-use crate::nbt::Compound;
+use crate::items::Stack;
 
-/// Vanilla's brew time, for NBT without `total_brew_time`.
-const DEFAULT_BREW_TIME: i32 = 400;
+/// Vanilla's brew time (`BrewingStandBlockEntity`), in ticks.
+// The plugin API has no total brew time, so a stand that brews for longer
+// shows its bar against this.
+const BREW_TIME: i32 = 400;
 
-/// The brew bar, then the potion, ingredient and fuel slots.
-pub fn lines(nbt: &Compound) -> Vec<Line> {
-    // `BrewTime` counts down to 0; 0 means not brewing.
-    let left = nbt.int("BrewTime").unwrap_or(0);
-    let total = nbt
-        .int("total_brew_time")
-        .filter(|total| *total > 0)
-        .unwrap_or(DEFAULT_BREW_TIME);
-    let done = if left > 0 { total - left } else { 0 };
+/// The brew bar from the ticks `left` (0 when idle), then the potion,
+/// ingredient and fuel slots.
+#[must_use]
+pub fn lines(left: i32, slots: &[Stack]) -> Vec<Line> {
+    let done = if left > 0 { BREW_TIME - left } else { 0 };
     let mut lines = vec![vec![progress(
         done,
-        total,
+        BREW_TIME,
         translate("look.glance.brewing"),
     )]];
-    lines.extend(grid(&by_slot(nbt.list("Items").unwrap_or_default())));
+    lines.extend(grid(slots));
     lines
 }
 
 #[cfg(test)]
 mod tests {
-    use serde_json::json;
-
     use super::lines;
-    use crate::items::tests::item;
-    use crate::nbt::{Compound, Tag};
+    use crate::elements::{Element, translate};
+    use crate::items::tests::of;
 
     #[test]
     fn brew_bar_counts_up() {
-        let nbt = Compound(vec![
-            ("BrewTime".into(), Tag::Int(100)),
-            ("total_brew_time".into(), Tag::Int(400)),
-            (
-                "Items".into(),
-                Tag::List(vec![
-                    item("minecraft:nether_wart", 1, 3),
-                    item("minecraft:potion", 1, 0),
-                ]),
-            ),
-        ]);
-        let lines = lines(&nbt);
+        let slots = [of("minecraft:potion", 1), of("minecraft:nether_wart", 1)];
+        let lines = lines(100, &slots);
         assert_eq!(
-            json!(lines[0]),
-            json!([{ "progress": 0.75, "text": { "translate": "look.glance.brewing" } }])
+            lines[0],
+            vec![Element::Progress {
+                share: 0.75,
+                text: translate("look.glance.brewing")
+            }]
         );
-        assert_eq!(
-            lines[1][0]["items"],
-            json!([
-                { "item": "minecraft:potion", "count": 1 },
-                { "item": "minecraft:nether_wart", "count": 1 }
-            ])
-        );
+        assert_eq!(lines[1], vec![Element::Items(slots.to_vec())]);
     }
 
     #[test]
     fn idle_stand_is_empty() {
-        let lines = lines(&Compound(vec![("BrewTime".into(), Tag::Int(0))]));
+        let lines = lines(0, &[]);
         assert_eq!(lines.len(), 1);
-        assert_eq!(lines[0][0]["progress"], json!(0.0));
+        assert!(matches!(lines[0][0], Element::Progress { share, .. } if share == 0.0));
     }
 }

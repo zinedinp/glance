@@ -1,4 +1,5 @@
-//! Item stacks as block entities save them: `{id, count, Slot}`.
+//! Item stacks: from typed containers, or as block entities save them
+//! (`{id, count, Slot}`) where nothing typed exists.
 
 use crate::nbt::{Compound, Tag};
 
@@ -9,21 +10,28 @@ pub const MAX_ENTRIES: usize = 27;
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Stack {
     pub id: String,
-    pub count: i32,
+    pub count: u32,
 }
 
-/// The stack a compound holds; `count` defaults to 1 as in vanilla.
+impl Stack {
+    /// A stack, none when empty or air.
+    #[must_use]
+    pub fn new(id: &str, count: u32) -> Option<Self> {
+        (count > 0 && id != "minecraft:air").then(|| Self {
+            id: id.to_owned(),
+            count,
+        })
+    }
+}
+
+/// The stack a saved compound holds; `count` defaults to 1 as in vanilla.
 #[must_use]
 pub fn stack(item: &Compound) -> Option<Stack> {
-    let id = item.string("id")?;
-    let count = item.int("count").unwrap_or(1);
-    (count > 0 && id != "minecraft:air").then(|| Stack {
-        id: id.to_owned(),
-        count,
-    })
+    let count = u32::try_from(item.int("count").unwrap_or(1)).ok()?;
+    Stack::new(item.string("id")?, count)
 }
 
-/// The stacks of an `Items` list, by `Slot`.
+/// The stacks of a saved `Items` list, by `Slot`.
 #[must_use]
 pub fn by_slot(items: &[Tag]) -> Vec<Stack> {
     let mut slotted: Vec<(i32, Stack)> = items
@@ -56,7 +64,7 @@ pub mod tests {
     use super::{MAX_ENTRIES, Stack, by_slot, merged, stack};
     use crate::nbt::{Compound, Tag};
 
-    /// An `Items` entry.
+    /// A saved `Items` entry.
     #[must_use]
     pub fn item(id: &str, count: i32, slot: i8) -> Tag {
         Tag::Compound(Compound(vec![
@@ -66,7 +74,9 @@ pub mod tests {
         ]))
     }
 
-    fn of(id: &str, count: i32) -> Stack {
+    /// A stack, for expectations.
+    #[must_use]
+    pub fn of(id: &str, count: u32) -> Stack {
         Stack {
             id: id.into(),
             count,
@@ -77,6 +87,12 @@ pub mod tests {
     fn count_defaults_to_one() {
         let item = Compound(vec![("id".into(), Tag::String("minecraft:stick".into()))]);
         assert_eq!(stack(&item), Some(of("minecraft:stick", 1)));
+    }
+
+    #[test]
+    fn air_and_empty_stacks_are_none() {
+        assert_eq!(Stack::new("minecraft:air", 3), None);
+        assert_eq!(Stack::new("minecraft:dirt", 0), None);
     }
 
     #[test]
