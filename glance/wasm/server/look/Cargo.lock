@@ -222,6 +222,7 @@ dependencies = [
 [[package]]
 name = "pumpkin-mod-server"
 version = "0.2.0"
+source = "git+https://github.com/zinedinp/pumpkin-mod?branch=main#b299dc5cee25e2c7d628437377bc2fdc8c6665d4"
 dependencies = [
  "pumpkin-plugin-api-v0_2",
  "wit-bindgen",
@@ -230,6 +231,7 @@ dependencies = [
 [[package]]
 name = "pumpkin-plugin-api-v0_2"
 version = "0.2.2+26.3-26.63"
+source = "git+https://github.com/zinedinp/Pumpkin?branch=mod-zip#8b9c43b53fb5cef0b29848ed08aee9b5d0b9005c"
 dependencies = [
  "postcard",
  "serde_json",

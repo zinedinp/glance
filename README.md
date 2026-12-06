@@ -20,18 +20,18 @@ glance/
   data/glance/look/*.json        the lines: header, mod name, harvest, growth, power, health
   wasm/server/look/              server module: look lines for containers, furnaces,
                                  brewing stands, hives, spawners, jukeboxes
-src/main.rs                      the packer
 ```
 
 Everything the client can know is a data rule; nothing on the client runs code. Only server-side facts come from the WASM module: it exports `mod-server:look/provider` (with `pumpkin-mod-server`), and the server asks it while it handles the `melon:look` channel, the handshake and the reach check itself.
 
 ## Building
 
-You need Rust, and for the server module the `wasm32-wasip3` target:
+You need Rust with the `wasm32-wasip3` target and the [`pumpkin-mod` tool](https://github.com/zinedinp/pumpkin-mod/blob/main/docs/tool.md):
 
 ```sh
 rustup target add wasm32-wasip3
-cargo run
+cargo install --git https://github.com/zinedinp/pumpkin-mod --no-default-features pumpkin-mod
+pumpkin-mod pack
 ```
 
 This builds the server module and writes `dist/glance.zip`. Drop it into the `mods/` folder of Melon or of a Pumpkin server.

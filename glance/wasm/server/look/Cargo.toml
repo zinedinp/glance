@@ -9,7 +9,7 @@ description = "Glance's server module: look panel lines with block entity conten
 [lib]
 crate-type = ["cdylib"]
 
-# Its own workspace, apart from the packer's.
+# Its own workspace: it builds for wasm32-wasip3.
 [workspace]
 
 [dependencies]
@@ -31,10 +31,3 @@ panic = "abort"
 lto = true
 codegen-units = 1
 opt-level = "s"
-
-# TEMP: local pumpkin-mod and Pumpkin until both are pushed.
-[patch."https://github.com/zinedinp/pumpkin-mod"]
-pumpkin-mod-server = { path = "../../../../../pumpkin-mod/guest/server" }
-
-[patch."https://github.com/zinedinp/Pumpkin"]
-pumpkin-plugin-api-v0_2 = { path = "../../../../../Pumpkin-mod-zip/crates/pumpkin-plugin-api-v0_2" }
