@@ -1,6 +1,6 @@
 [mod]
 id = "glance"
-version = "0.1.0"
+version = "0.1.1"
 name = "Glance"
 description = "Shows what you look at: its name and mod, the tool it needs, growth and health, and what only the server knows, like the items in a chest."
 authors = ["Zinedin Polic"]
