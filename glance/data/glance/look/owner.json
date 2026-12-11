@@ -1,0 +1,9 @@
+{
+  "entities": ["*"],
+  "if": "entity.owner",
+  "enabled_if": "show_owner",
+  "order": 500,
+  "lines": [
+    [{ "text": { "translate": "look.glance.owner", "with": [{ "value": "entity.owner" }] } }]
+  ]
+}

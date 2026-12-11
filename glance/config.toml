@@ -171,6 +171,15 @@ side = "client"
 enabled_if = "enabled"
 
 [[category.group.option]]
+id = "show_owner"
+name = "config.glance.show_owner"
+description = "config.glance.show_owner.description"
+type = "bool"
+default = true
+side = "client"
+enabled_if = "enabled"
+
+[[category.group.option]]
 id = "show_details"
 name = "config.glance.show_details"
 description = "config.glance.show_details.description"

@@ -30,6 +30,8 @@
   "config.glance.show_fluid": "Flüssigkeiten",
   "config.glance.show_fluid.description": "Zeigt Wasser und Lava, die du ansiehst, mit ihrem Stand. Aus: Die Anzeige sieht durch sie hindurch.",
   "config.glance.show_health": "Gesundheit",
+  "config.glance.show_owner": "Besitzer",
+  "config.glance.show_owner.description": "Wer einen Wolf, eine Katze, einen Papagei oder einen Nautilus gezähmt hat, solange dieser Spieler in der Spielerliste steht.",
   "config.glance.show_details": "Details",
   "config.glance.show_details.description": "Solange die Detail-Taste gedrückt ist: die ID, der Blockzustand, die Werkzeugart, ein gezähmtes Tier, eine Zündschnur.",
   "config.glance.server": "Server",

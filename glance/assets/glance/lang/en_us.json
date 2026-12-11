@@ -30,6 +30,8 @@
   "config.glance.show_fluid": "Fluids",
   "config.glance.show_fluid.description": "Shows water and lava you look at, with their level. Off: the panel looks through them.",
   "config.glance.show_health": "Health",
+  "config.glance.show_owner": "Owner",
+  "config.glance.show_owner.description": "Who tamed a wolf, cat, parrot or nautilus, while that player is in the player list.",
   "config.glance.show_details": "Details",
   "config.glance.show_details.description": "While the details key is held: the id, the block state, the tool kind, a tamed animal, a fuse.",
   "config.glance.server": "Server",

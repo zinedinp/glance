@@ -53,7 +53,7 @@ cargo test
 | Position, Offset across, Offset down | One of nine anchors (corners, edges, centre), then up to 1000 GUI pixels from it. |
 | Size, Background opacity | 0.5 to 2; 0 (see-through) to 255. |
 | Details while sneaking | Sneaking counts as holding the details key (controls: *Look panel details*). |
-| Mod name, Harvest tool, Growth, Redstone power, Redstone parts, Note blocks, Doors and gates, Honey level, Health, Details | Each line on or off. |
+| Mod name, Harvest tool, Growth, Redstone power, Redstone parts, Note blocks, Doors and gates, Honey level, Health, Owner, Details | Each line on or off. |
 | Fluids | Shows water and lava with their level; off by default, so the panel looks through them. |
 | Ask the server | Asks servers that run Glance for their lines. |
 | Server: Blocks | Each on its own: share contents, comparator output, spawner delay, lectern book and page, beacon levels and effects, enchanting power, campfire cooking, player head owner, custom names, suspicious sand and gravel. |
@@ -72,18 +72,19 @@ On the client, from data rules:
 - A note block's note and instrument; whether a door, trapdoor or fence gate is open; a hive's honey level.
 - Fluids: source, falling or level.
 - Health as hearts, not for armor stands.
+- The owner of a tamed wolf, cat, parrot or nautilus, while that player is in the player list.
 - With details: the id, the block state, a tamed animal, a primed fuse.
 
 From the server module:
 
 - Blocks: container contents, furnace and brewing bars, bees in a hive, a jukebox's record, a spawner's mob and next spawn, a decorated pot's item, a comparator's output, a lectern's book and page, a beacon's levels and effects, an enchanting table's power, campfire cook times, a player head's owner, a container's custom name, the item in suspicious sand or gravel.
-- Entities: health and maximum as numbers, armor, active effects with their time, the owner of a tamed wolf or cat, the time until a baby grows up or an animal can breed again, a horse's speed, jump height and maximum health, an armor stand's items.
+- Entities: health and maximum as numbers, armor, active effects with their time, the owner of a tamed wolf or cat when the client cannot name it (the same line shows once), the time until a baby grows up or an animal can breed again, a horse's speed, jump height and maximum health, an armor stand's items.
 
 ### Open
 
 The plugin API (`pumpkin:plugin@0.2.0`) does not tell these yet, so Glance leaves them out:
 
-- Owners of tamed animals other than wolves and cats (parrots, horses, llamas), and owners who are offline: the API has typed owners only for wolves and cats and no name cache.
+- Owners of horses, llamas and other mounts, and owners who are offline: a mount's owner is not in its synced data, the plugin API has typed owners only for wolves and cats, and neither the client's player list nor the API knows the names of offline players.
 - Chicken and turtle egg timers, zombie villager and other conversion timers.
 - A mount's own data beyond its attributes (taming temper, variants).
 - Note block instruments as translated names: the look panel has no way to build a text key from a value.

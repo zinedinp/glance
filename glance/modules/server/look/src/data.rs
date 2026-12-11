@@ -186,6 +186,44 @@ fn lang_files_match_and_cover_the_config_and_code() -> Checked {
     Ok(())
 }
 
+/// `value` with every `{"value": source}` swapped for `text`, as the look
+/// engine fills a rule's line.
+fn fill(value: &Value, source: &str, text: &str) -> Value {
+    match value {
+        Value::Object(map) if map.get("value").and_then(Value::as_str) == Some(source) => {
+            Value::from(text)
+        }
+        Value::Object(map) => Value::Object(
+            map.iter()
+                .map(|(key, item)| (key.clone(), fill(item, source, text)))
+                .collect(),
+        ),
+        Value::Array(items) => Value::Array(items.iter().map(|i| fill(i, source, text)).collect()),
+        other => other.clone(),
+    }
+}
+
+/// The client's owner line is the very line the server module sends, at its
+/// order, so Melon shows it once and the server's only stands in when the
+/// client has no name.
+#[test]
+fn the_owner_rule_shows_the_servers_owner_line() -> Checked {
+    use crate::elements::Element;
+    let rule = json(&mod_dir().join("data/glance/look/owner.json"))?;
+    assert_eq!(rule["order"], crate::lines::ORDER);
+    assert_eq!(rule["if"], "entity.owner");
+    let client = fill(&rule["lines"][0][0]["text"], "entity.owner", "Alex");
+    let server = crate::entity::owner("Alex");
+    match server.as_slice() {
+        [line] => match line.as_slice() {
+            [Element::Text(text)] => assert_eq!(&client, text),
+            other => return Err(format!("server line {other:?}")),
+        },
+        other => return Err(format!("server lines {other:?}")),
+    }
+    Ok(())
+}
+
 #[test]
 fn conditions_read_like_the_engine() {
     assert_eq!(
