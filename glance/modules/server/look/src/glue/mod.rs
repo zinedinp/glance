@@ -1,20 +1,29 @@
-//! The module's hooks into the host: the plugin it loads as and the look provider.
+//! The module's hooks into the host: the module itself, the plugin it uses
+//! the world through and the look provider.
 
 mod block;
 mod convert;
+mod entity;
 mod look;
 
 use std::cell::OnceCell;
 
-use pumpkin_mod_server::{Context, Plugin, PluginMetadata, Result, Server, register_plugin};
+use pumpkin_mod_server::plugin::{
+    Context, Plugin, PluginMetadata, Result, Server, register_plugin,
+};
+use pumpkin_mod_server::{Module, register_look};
 
 thread_local! {
     /// The server, from `on_load`; the look provider finds players through it.
     static SERVER: OnceCell<Server> = const { OnceCell::new() };
 }
 
-/// The module, as the host loads it.
+/// The module, as the host loads it. Its lifecycle has nothing to do: the
+/// look provider answers on demand.
+#[derive(Default)]
 struct Glance;
+
+impl Module for Glance {}
 
 impl Plugin for Glance {
     fn new() -> Self {
@@ -40,5 +49,6 @@ impl Plugin for Glance {
     }
 }
 
+pumpkin_mod_server::register_module!(Glance);
 register_plugin!(Glance);
-pumpkin_mod_server::register_look!(look::Look);
+register_look!(look::Look);

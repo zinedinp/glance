@@ -1,12 +1,14 @@
 [mod]
 id = "glance"
-version = "0.1.1"
+version = "0.2.0"
 name = "Glance"
 description = "Shows what you look at: its name and mod, the tool it needs, growth and health, and what only the server knows, like the items in a chest."
 authors = ["Zinedin Polic"]
 icon = "icon.png"
 side = "both"
-api = 1
+# Clients without Glance can join; a version mismatch is only a chat warning.
+client = "optional"
+api = 2
 source = "https://github.com/zinedinp/glance"
 # Asks other servers too, once they registered `melon:look`.
 permissions = ["server.remote"]
@@ -17,7 +19,7 @@ datapack = true
 config = true
 
 # Adds look panel lines with what only the server knows (`mod-server:look`).
-[provides.wasm]
+[provides.modules]
 server = ["look"]
 
 [origin]

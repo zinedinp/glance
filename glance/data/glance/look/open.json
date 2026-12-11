@@ -1,0 +1,11 @@
+{
+  "blocks": ["#minecraft:doors", "#minecraft:trapdoors", "#minecraft:fence_gates"],
+  "enabled_if": "show_open",
+  "order": 123,
+  "lines": [
+    [
+      { "text": { "translate": "look.glance.open", "color": "green" }, "if": "block.open" },
+      { "text": { "translate": "look.glance.closed", "color": "gray" }, "if": "!block.open" }
+    ]
+  ]
+}

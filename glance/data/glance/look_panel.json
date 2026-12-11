@@ -3,11 +3,17 @@
   "x": 0,
   "y": 4,
   "scale": 1.0,
+  "background_alpha": 255,
+  "details_sneak": false,
   "server": true,
   "options": {
     "visible": "enabled",
     "anchor": "position",
+    "x": "offset_x",
+    "y": "offset_y",
     "scale": "scale",
+    "background_alpha": "background_alpha",
+    "details_sneak": "details_sneak",
     "server": "server_info"
   }
 }

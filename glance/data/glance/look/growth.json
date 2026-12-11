@@ -1,5 +1,10 @@
 {
-  "blocks": ["*"],
+  "blocks": [
+    "#minecraft:crops",
+    "minecraft:cocoa",
+    "minecraft:nether_wart",
+    "minecraft:sweet_berry_bush"
+  ],
   "if": "block.age.max",
   "enabled_if": "show_growth",
   "order": 110,
@@ -7,7 +12,12 @@
     [
       {
         "progress": { "value": "block.age", "of": "block.age.max" },
-        "text": { "translate": "look.glance.growth", "with": [{ "value": "block.age", "of": "block.age.max", "format": "percent" }] }
+        "text": { "translate": "look.glance.growth", "with": [{ "value": "block.age", "of": "block.age.max", "format": "percent" }] },
+        "if": "block.age < block.age.max"
+      },
+      {
+        "text": { "translate": "look.glance.growth.mature", "color": "green" },
+        "if": "block.age >= block.age.max"
       }
     ]
   ]

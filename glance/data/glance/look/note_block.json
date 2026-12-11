@@ -1,0 +1,11 @@
+{
+  "blocks": ["minecraft:note_block"],
+  "enabled_if": "show_note_block",
+  "order": 122,
+  "lines": [
+    [
+      { "text": { "translate": "look.glance.note", "with": [{ "value": "block.note" }] }, "if": "block.note >= 0" },
+      { "text": { "translate": "look.glance.instrument", "color": "gray", "with": [{ "value": "block.instrument" }] } }
+    ]
+  ]
+}

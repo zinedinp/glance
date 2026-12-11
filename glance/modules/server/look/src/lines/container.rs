@@ -1,4 +1,5 @@
-//! Containers, and the decorated pot's single `item`.
+//! Containers, and the single `item` of a decorated pot or a brushable block
+//! (suspicious sand and gravel).
 
 use super::grid;
 use crate::elements::Line;
@@ -17,16 +18,16 @@ pub fn saved(nbt: &Compound) -> Vec<Line> {
     lines(by_slot(nbt.list("Items").unwrap_or_default()))
 }
 
-/// The pot's saved `item`, as a grid of one.
+/// The saved `item` of a pot or brushable block, as a grid of one.
 #[must_use]
-pub fn pot(nbt: &Compound) -> Vec<Line> {
+pub fn single(nbt: &Compound) -> Vec<Line> {
     let stacks: Vec<_> = nbt.compound("item").and_then(stack).into_iter().collect();
     grid(&stacks).into_iter().collect()
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{lines, pot, saved};
+    use super::{lines, saved, single};
     use crate::elements::{Element, Line};
     use crate::items::tests::{item, of};
     use crate::nbt::{Compound, Tag};
@@ -75,15 +76,15 @@ mod tests {
     }
 
     #[test]
-    fn pot_shows_its_item() {
+    fn single_item_shows() {
         let Tag::Compound(stored) = item("minecraft:emerald", 5, 0) else {
             return;
         };
         let nbt = Compound(vec![("item".into(), Tag::Compound(stored))]);
         assert_eq!(
-            pot(&nbt),
+            single(&nbt),
             vec![vec![Element::Items(vec![of("minecraft:emerald", 5)])]]
         );
-        assert_eq!(pot(&Compound::default()), NO_LINES);
+        assert_eq!(single(&Compound::default()), NO_LINES);
     }
 }

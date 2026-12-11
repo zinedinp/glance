@@ -1,0 +1,19 @@
+{
+  "blocks": ["minecraft:lever", "#minecraft:buttons", "minecraft:repeater", "minecraft:comparator"],
+  "enabled_if": "show_redstone",
+  "order": 121,
+  "lines": [
+    [
+      { "text": { "translate": "look.glance.state.on", "color": "green" }, "if": "block.powered && target.id != 'minecraft:repeater' && target.id != 'minecraft:comparator'" },
+      { "text": { "translate": "look.glance.state.off", "color": "gray" }, "if": "!block.powered && target.id != 'minecraft:repeater' && target.id != 'minecraft:comparator'" }
+    ],
+    [
+      { "text": { "translate": "look.glance.repeater.delay", "with": [{ "value": "block.delay" }] }, "if": "block.delay" },
+      { "text": { "translate": "look.glance.repeater.locked", "color": "gray" }, "if": "block.locked" }
+    ],
+    [
+      { "text": { "translate": "look.glance.comparator.mode", "with": [{ "translate": "look.glance.comparator.compare" }] }, "if": "block.mode == 'compare'" },
+      { "text": { "translate": "look.glance.comparator.mode", "with": [{ "translate": "look.glance.comparator.subtract" }] }, "if": "block.mode == 'subtract'" }
+    ]
+  ]
+}

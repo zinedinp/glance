@@ -1,6 +1,6 @@
 {
   "entities": ["*"],
-  "if": "entity.max_health",
+  "if": "entity.max_health && entity.type != 'minecraft:armor_stand'",
   "enabled_if": "show_health",
   "order": 100,
   "lines": [

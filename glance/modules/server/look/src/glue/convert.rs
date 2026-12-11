@@ -23,6 +23,7 @@ fn element(element: elements::Element) -> Element {
             text: Some(text.to_string()),
             color: None,
         }),
+        elements::Element::Icon(sprite) => Element::Icon(sprite),
     }
 }
 

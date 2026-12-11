@@ -1,13 +1,41 @@
 {
   "blocks": ["*"],
-  "if": "harvest.tool",
+  "if": "harvest.tool.kind || harvest.needed || harvest.unbreakable",
   "enabled_if": "show_harvest",
   "order": 100,
   "lines": [
     [
-      { "item": { "value": "harvest.tool" } },
-      { "text": { "translate": "look.glance.harvest.ok", "color": "green" }, "if": "harvest.ok" },
-      { "text": { "translate": "look.glance.harvest.no", "color": "red" }, "if": "!harvest.ok" }
+      { "item": { "value": "harvest.tool" }, "if": "!harvest.unbreakable" },
+      { "item": { "value": "harvest.tool.item" }, "if": "!harvest.tool && !harvest.unbreakable" },
+      { "icon": "minecraft:icon/checkmark", "if": "harvest.ok && !harvest.unbreakable" },
+      { "icon": "minecraft:pending_invite/reject", "if": "!harvest.ok || harvest.unbreakable" },
+      { "text": { "translate": "look.glance.harvest.unbreakable", "color": "red" }, "if": "harvest.unbreakable" }
+    ],
+    [
+      {
+        "text": { "translate": "look.glance.harvest.kind", "color": "gray", "with": [{ "translate": "look.glance.tool.pickaxe" }] },
+        "if": "look.details && harvest.tool.kind == 'pickaxe'"
+      },
+      {
+        "text": { "translate": "look.glance.harvest.kind", "color": "gray", "with": [{ "translate": "look.glance.tool.axe" }] },
+        "if": "look.details && harvest.tool.kind == 'axe'"
+      },
+      {
+        "text": { "translate": "look.glance.harvest.kind", "color": "gray", "with": [{ "translate": "look.glance.tool.shovel" }] },
+        "if": "look.details && harvest.tool.kind == 'shovel'"
+      },
+      {
+        "text": { "translate": "look.glance.harvest.kind", "color": "gray", "with": [{ "translate": "look.glance.tool.hoe" }] },
+        "if": "look.details && harvest.tool.kind == 'hoe'"
+      },
+      {
+        "text": { "translate": "look.glance.harvest.kind", "color": "gray", "with": [{ "translate": "look.glance.tool.sword" }] },
+        "if": "look.details && harvest.tool.kind == 'sword'"
+      },
+      {
+        "text": { "translate": "look.glance.harvest.kind", "color": "gray", "with": [{ "translate": "look.glance.tool.shears" }] },
+        "if": "look.details && harvest.tool.kind == 'shears'"
+      }
     ]
   ]
 }

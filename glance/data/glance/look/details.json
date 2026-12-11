@@ -1,0 +1,15 @@
+{
+  "blocks": ["*"],
+  "entities": ["*"],
+  "if": "look.details",
+  "enabled_if": "show_details",
+  "order": 900,
+  "lines": [
+    [{ "text": { "text": "", "color": "dark_gray", "extra": [{ "value": "target.id" }] } }],
+    [{ "text": { "text": "", "color": "dark_gray", "extra": [{ "value": "block.state" }] } }],
+    [
+      { "text": { "translate": "look.glance.tamed", "color": "gray" }, "if": "entity.tamed" },
+      { "text": { "translate": "look.glance.fuse", "color": "red", "with": [{ "value": "entity.fuse" }] }, "if": "entity.fuse >= 0" }
+    ]
+  ]
+}

@@ -19,8 +19,32 @@ name = "config.glance.panel"
 id = "position"
 name = "config.glance.position"
 type = "choice"
-values = ["top_left", "top", "top_right"]
+values = ["top_left", "top", "top_right", "left", "center", "right", "bottom_left", "bottom", "bottom_right"]
 default = "top"
+side = "client"
+enabled_if = "enabled"
+
+[[category.group.option]]
+id = "offset_x"
+name = "config.glance.offset_x"
+description = "config.glance.offset_x.description"
+type = "int"
+min = -1000
+max = 1000
+default = 0
+control = "field"
+side = "client"
+enabled_if = "enabled"
+
+[[category.group.option]]
+id = "offset_y"
+name = "config.glance.offset_y"
+description = "config.glance.offset_y.description"
+type = "int"
+min = -1000
+max = 1000
+default = 4
+control = "field"
 side = "client"
 enabled_if = "enabled"
 
@@ -32,6 +56,27 @@ min = 0.5
 max = 2.0
 default = 1.0
 step = 0.1
+side = "client"
+enabled_if = "enabled"
+
+[[category.group.option]]
+id = "background_alpha"
+name = "config.glance.background_alpha"
+description = "config.glance.background_alpha.description"
+type = "int"
+min = 0
+max = 255
+default = 255
+step = 5
+side = "client"
+enabled_if = "enabled"
+
+[[category.group.option]]
+id = "details_sneak"
+name = "config.glance.details_sneak"
+description = "config.glance.details_sneak.description"
+type = "bool"
+default = false
 side = "client"
 enabled_if = "enabled"
 
@@ -59,6 +104,7 @@ enabled_if = "enabled"
 [[category.group.option]]
 id = "show_growth"
 name = "config.glance.show_growth"
+description = "config.glance.show_growth.description"
 type = "bool"
 default = true
 side = "client"
@@ -73,8 +119,61 @@ side = "client"
 enabled_if = "enabled"
 
 [[category.group.option]]
+id = "show_redstone"
+name = "config.glance.show_redstone"
+description = "config.glance.show_redstone.description"
+type = "bool"
+default = true
+side = "client"
+enabled_if = "enabled"
+
+[[category.group.option]]
+id = "show_note_block"
+name = "config.glance.show_note_block"
+description = "config.glance.show_note_block.description"
+type = "bool"
+default = true
+side = "client"
+enabled_if = "enabled"
+
+[[category.group.option]]
+id = "show_open"
+name = "config.glance.show_open"
+description = "config.glance.show_open.description"
+type = "bool"
+default = true
+side = "client"
+enabled_if = "enabled"
+
+[[category.group.option]]
+id = "show_honey"
+name = "config.glance.show_honey"
+type = "bool"
+default = true
+side = "client"
+enabled_if = "enabled"
+
+[[category.group.option]]
+id = "show_fluid"
+name = "config.glance.show_fluid"
+description = "config.glance.show_fluid.description"
+type = "bool"
+default = false
+side = "client"
+enabled_if = "enabled"
+
+[[category.group.option]]
 id = "show_health"
 name = "config.glance.show_health"
+type = "bool"
+default = true
+side = "client"
+enabled_if = "enabled"
+
+[[category.group.option]]
+id = "show_details"
+name = "config.glance.show_details"
+description = "config.glance.show_details.description"
 type = "bool"
 default = true
 side = "client"
@@ -92,10 +191,138 @@ type = "bool"
 default = true
 side = "client"
 
-[[category.option]]
+[[category.group]]
+id = "server_blocks"
+name = "config.glance.server_blocks"
+description = "config.glance.server_blocks.description"
+
+[[category.group.option]]
 id = "server_contents"
 name = "config.glance.server_contents"
 description = "config.glance.server_contents.description"
+type = "bool"
+default = true
+side = "server"
+
+[[category.group.option]]
+id = "server_comparator"
+name = "config.glance.server_comparator"
+type = "bool"
+default = true
+side = "server"
+
+[[category.group.option]]
+id = "server_spawner"
+name = "config.glance.server_spawner"
+type = "bool"
+default = true
+side = "server"
+
+[[category.group.option]]
+id = "server_lectern"
+name = "config.glance.server_lectern"
+type = "bool"
+default = true
+side = "server"
+
+[[category.group.option]]
+id = "server_beacon"
+name = "config.glance.server_beacon"
+type = "bool"
+default = true
+side = "server"
+
+[[category.group.option]]
+id = "server_enchanting"
+name = "config.glance.server_enchanting"
+description = "config.glance.server_enchanting.description"
+type = "bool"
+default = true
+side = "server"
+
+[[category.group.option]]
+id = "server_campfire"
+name = "config.glance.server_campfire"
+type = "bool"
+default = true
+side = "server"
+
+[[category.group.option]]
+id = "server_head"
+name = "config.glance.server_head"
+type = "bool"
+default = true
+side = "server"
+
+[[category.group.option]]
+id = "server_custom_name"
+name = "config.glance.server_custom_name"
+type = "bool"
+default = true
+side = "server"
+
+[[category.group.option]]
+id = "server_brushable"
+name = "config.glance.server_brushable"
+description = "config.glance.server_brushable.description"
+type = "bool"
+default = true
+side = "server"
+
+[[category.group]]
+id = "server_entities"
+name = "config.glance.server_entities"
+description = "config.glance.server_entities.description"
+
+[[category.group.option]]
+id = "server_health"
+name = "config.glance.server_health"
+description = "config.glance.server_health.description"
+type = "bool"
+default = true
+side = "server"
+
+[[category.group.option]]
+id = "server_armor"
+name = "config.glance.server_armor"
+type = "bool"
+default = true
+side = "server"
+
+[[category.group.option]]
+id = "server_effects"
+name = "config.glance.server_effects"
+type = "bool"
+default = true
+side = "server"
+
+[[category.group.option]]
+id = "server_owner"
+name = "config.glance.server_owner"
+description = "config.glance.server_owner.description"
+type = "bool"
+default = true
+side = "server"
+
+[[category.group.option]]
+id = "server_age"
+name = "config.glance.server_age"
+description = "config.glance.server_age.description"
+type = "bool"
+default = true
+side = "server"
+
+[[category.group.option]]
+id = "server_horse"
+name = "config.glance.server_horse"
+description = "config.glance.server_horse.description"
+type = "bool"
+default = true
+side = "server"
+
+[[category.group.option]]
+id = "server_armor_stand"
+name = "config.glance.server_armor_stand"
 type = "bool"
 default = true
 side = "server"

@@ -1,0 +1,20 @@
+{
+  "fluids": ["*"],
+  "enabled_if": "show_fluid",
+  "order": 0,
+  "lines": [
+    [
+      { "item": { "value": "target.item" } },
+      { "text": { "value": "target.name" } }
+    ],
+    [
+      { "text": { "translate": "look.glance.fluid.source", "color": "aqua" }, "if": "fluid.source" },
+      { "text": { "translate": "look.glance.fluid.falling", "color": "aqua" }, "if": "!fluid.source && fluid.falling" },
+      {
+        "text": { "translate": "look.glance.fluid.level", "color": "aqua", "with": [{ "value": "fluid.level" }] },
+        "if": "!fluid.source && !fluid.falling"
+      }
+    ],
+    [{ "text": { "text": "", "color": "dark_gray", "extra": [{ "value": "target.id" }] }, "if": "look.details" }]
+  ]
+}

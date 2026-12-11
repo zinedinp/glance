@@ -1,4 +1,4 @@
 /target
 /dist
-/glance/wasm/server/*.wasm
-/glance/wasm/server/*/target
+/glance/modules/server/*.wasm
+/glance/modules/server/*/target

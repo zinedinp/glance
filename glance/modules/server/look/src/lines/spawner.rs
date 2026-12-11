@@ -1,7 +1,22 @@
-//! Mob spawner: which entity it spawns.
+//! Mob spawner: which entity it spawns, and when.
 
-use crate::elements::{Element, Line, description_key, translate, translate_with};
+use serde_json::json;
+
+use crate::elements::{
+    Element, Line, description_key, duration, text_line, translate, translate_with,
+};
 use crate::nbt::Compound;
+
+/// The time until the next spawn, from the ticks left; none before the
+/// spawner has set its delay.
+#[must_use]
+pub fn delay(ticks: i32) -> Vec<Line> {
+    u64::try_from(ticks)
+        .ok()
+        .map(|ticks| text_line("look.glance.spawner.delay", vec![json!(duration(ticks))]))
+        .into_iter()
+        .collect()
+}
 
 /// The entity from the saved `SpawnData.entity.id`; none for an empty
 /// spawner. The plugin API has no typed access to the spawn data.
@@ -24,7 +39,7 @@ pub fn lines(nbt: &Compound) -> Vec<Line> {
 mod tests {
     use serde_json::json;
 
-    use super::lines;
+    use super::{delay, lines};
     use crate::elements::{Element, Line};
     use crate::nbt::{Compound, Tag};
 
@@ -44,5 +59,17 @@ mod tests {
             }))]]
         );
         assert_eq!(lines(&Compound::default()), NO_LINES);
+    }
+
+    #[test]
+    fn counts_down_to_the_next_spawn() {
+        assert_eq!(
+            delay(250),
+            vec![vec![Element::Text(json!({
+                "translate": "look.glance.spawner.delay",
+                "with": ["0:12"]
+            }))]]
+        );
+        assert_eq!(delay(-1), NO_LINES);
     }
 }

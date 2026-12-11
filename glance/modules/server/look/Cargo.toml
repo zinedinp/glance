@@ -1,10 +1,10 @@
 [package]
 name = "look"
-version = "0.1.1"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.100.1"
 publish = false
-description = "Glance's server module: look panel lines with block entity contents."
+description = "Glance's server module: look panel lines only the server knows, for blocks and entities."
 
 [lib]
 crate-type = ["cdylib"]
@@ -17,7 +17,7 @@ serde_json = "1.0.154"
 
 # Only the WASM build talks to the host; the line logic tests on the host target.
 [target.'cfg(target_family = "wasm")'.dependencies]
-pumpkin-mod-server = { git = "https://github.com/zinedinp/pumpkin-mod", branch = "main", features = ["look"] }
+pumpkin-mod-server = { git = "https://github.com/zinedinp/pumpkin-mod", branch = "main", features = ["look", "plugin"] }
 
 [lints.clippy]
 all = { level = "warn", priority = -1 }

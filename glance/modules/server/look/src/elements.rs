@@ -18,10 +18,16 @@ pub enum Element {
     Items(Vec<Stack>),
     /// A bar filled from 0 to 1, with a text component on it.
     Progress { share: f32, text: Value },
+    /// A GUI sprite, 9x9 (`minecraft:hud/armor_full`).
+    Icon(String),
 }
 
 /// A line: elements left to right.
 pub type Line = Vec<Element>;
+
+/// No lines at all, for tests.
+#[cfg(test)]
+pub const NO_LINES: Vec<Line> = Vec::new();
 
 /// Vanilla's `Util.makeDescriptionId`: `entity.minecraft.zombie` from `minecraft:zombie`.
 #[must_use]
@@ -59,9 +65,60 @@ pub fn progress(done: i32, total: i32, text: Value) -> Element {
     Element::Progress { share, text }
 }
 
+/// `n` with at most `decimals` decimals and no trailing zeros: `20`, `15.5`.
+#[must_use]
+pub fn number(n: f64, decimals: usize) -> String {
+    let text = format!("{n:.decimals$}");
+    let text = if text.contains('.') {
+        text.trim_end_matches('0').trim_end_matches('.')
+    } else {
+        &text
+    };
+    match text {
+        "-0" => "0".to_owned(),
+        other => other.to_owned(),
+    }
+}
+
+/// Ticks as vanilla writes durations (`StringUtil.formatTickDuration`):
+/// `0:05`, `12:30`, `1:02:03`.
+#[must_use]
+pub fn duration(ticks: u64) -> String {
+    let seconds = ticks / 20;
+    let (hours, minutes, seconds) = (seconds / 3600, seconds / 60 % 60, seconds % 60);
+    if hours > 0 {
+        format!("{hours}:{minutes:02}:{seconds:02}")
+    } else {
+        format!("{minutes}:{seconds:02}")
+    }
+}
+
+/// A text line of `key` with `with`.
+#[must_use]
+pub fn text_line(key: &str, with: Vec<Value>) -> Line {
+    vec![Element::Text(translate_with(key, with))]
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{Element, description_key, progress, translate};
+    use super::{Element, description_key, duration, number, progress, translate};
+
+    #[test]
+    fn numbers_drop_trailing_zeros() {
+        assert_eq!(number(20.0, 1), "20");
+        assert_eq!(number(15.5, 1), "15.5");
+        assert_eq!(number(9.716, 2), "9.72");
+        assert_eq!(number(-0.01, 1), "0");
+        assert_eq!(number(3.0, 0), "3");
+    }
+
+    #[test]
+    fn durations_read_like_vanilla() {
+        assert_eq!(duration(0), "0:00");
+        assert_eq!(duration(100), "0:05");
+        assert_eq!(duration(20 * 750), "12:30");
+        assert_eq!(duration(20 * 3723), "1:02:03");
+    }
 
     #[test]
     fn keys_follow_vanilla() {
